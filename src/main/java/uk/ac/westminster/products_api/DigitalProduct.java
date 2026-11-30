@@ -8,10 +8,19 @@ public class DigitalProduct extends Product {
 
     public DigitalProduct(){}
 
-    public DigitalProduct(Long id, String name, double price, double fileSizeMB, String downloadUrl){
+    public DigitalProduct(Long id, String name, double price, double fileSizeMB, String downloadUrl) {
         super(id, name, price);
         this.downloadUrl = downloadUrl;
         this.fileSizeMB = fileSizeMB;
+        this.discountedPrice = price; // Ensures original price is preserved before/if discount is rejected
+    }
+
+    @Override
+    public void applyDiscount(double rate) {
+        if (rate < 0 || rate > 0.20) {
+            throw new IllegalArgumentException("Discount must be between 0 and 20%");
+        }
+        discountedPrice = getPrice() * (1 - rate);
     }
 
     public String getdownloadUrl(){
@@ -35,10 +44,7 @@ public class DigitalProduct extends Product {
         return getName() + " " + getPrice() + " " + getdownloadUrl();
     }
 
-    @Override
-    public void applyDiscount(double rate) {
-        discountedPrice = getPrice() * (1 - rate);
-    }
+
 
     @Override
     public double getDiscountedPrice() {
